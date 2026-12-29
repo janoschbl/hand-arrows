@@ -1,4 +1,4 @@
-.toys { height: 390px; margin-top: 28px }
+.toys { height: 290px; margin-top: 28px }
 .toy { position: absolute; padding: 0; border: 0; background: none; touch-action: none; cursor: grab; border-radius: 30px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
 .toy svg { display: block; width: 100%; height: auto; pointer-events: none; transition: rotate .2s, scale .2s }
 .toy:hover svg, .toy:focus-visible svg { rotate: -4deg } .toy.held { cursor: grabbing; z-index: 3 } .toy.held svg { scale: 1.07; rotate: 5deg }

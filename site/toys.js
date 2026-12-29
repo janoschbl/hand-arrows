@@ -52,11 +52,11 @@ const heroToy = (name, spots, options) => place(name, hero, ({ W, part }) => {
   const off = Math.min(Math.max(Math.abs(at[0]) * half, beside), W / 2 - size / 2 - 12);
   return { x: W / 2 + side * off - size / 2, y: n.top + scrollY + n.height / 2 + at[1] - size / 2, size };
 }, options);
-heroToy('duck', [[-.8, 21, '.cta'], [.04, .06], [.04, .08]], { text: 'drag me!', line: 'curls', side: ['right', 'top'], delay: 700 });
-heroToy('mug', [[.555, 71, '.cta'], [.96, .2], [.96, .36]], { text: 'made with love', line: ['heart', 'curl'], side: ['right', 'left', 'bottom'], delay: 1100 });
-heroToy('egg', [[.797, -21, 'h1'], [.98, .62]], { text: 'a bit runny', line: 'wave', side: ['left', 'bottom'] });
-heroToy('cookie', [[.366, 334, '.cta'], [.04, .5], [.02, .66]], { text: 'who bit me?', line: 'swing', pen: 'sketch', side: ['right', 'top'] });
-heroToy('cactus', [[-.393, 334, '.cta'], [.1, .98], [.94, .97]], { text: 'free hugs', line: 'zigzag', side: ['right', 'top', 'left'], delay: 1500 });
+heroToy('duck', [[-.864, -101, '.cta'], [.04, .06], [.04, .08]], { text: 'drag me!', line: 'curls', side: ['right', 'top'], delay: 700 });
+heroToy('mug', [[.55, 6, '.cta'], [.96, .2], [.96, .36]], { text: 'made with love', line: ['heart', 'curl'], side: ['right', 'left', 'bottom'], delay: 1100 });
+heroToy('egg', [[.831, -17, 'h1'], [.98, .62]], { text: 'a bit runny', line: 'wave', side: ['left', 'bottom'] });
+heroToy('cookie', [[.236, 227, '.cta'], [.04, .5], [.02, .66]], { text: 'who bit me?', line: 'swing', pen: 'sketch', side: ['right', 'top'] });
+heroToy('cactus', [[-.415, 206, '.cta'], [.1, .98], [.94, .97]], { text: 'free hugs', line: 'zigzag', side: ['right', 'top', 'left'], delay: 1500 });
 heroToy('shroom', [[-.645, -77, 'h1'], [.8, 1]], { text: 'not for pizza', line: 'curl', pen: 'dashed', side: ['right', 'left', 'top'] });
 
 /* left and right of the sections. Without a margin some of them move into the gap below their section. */
