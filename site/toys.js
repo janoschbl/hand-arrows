@@ -32,21 +32,32 @@ function place(name, box, spot, options) {
   const say = want => { if (!want) { const old = note; note = null; if (old) { old.hide(); setTimeout(() => old.destroy(), 300); } } else if (note) note.show(); else note = annotate({ target: b, container: paper, autoAvoid: false, avoid: near, color: ink, ...options, ...(!always && { delay: 0 }), ...(plain && { line: 'arc' }) }); };
 }
 
-/* hero: [x, y] of the middle, as fractions of the free box, for three, two and one toy per row */
+/*
+ * hero. On wide windows the toys lie around the headline and the buttons: [x, y, next to]. x runs from -1 to 1, from edge to edge,
+ * y is px from the middle of the thing they are next to, and they keep off it. On narrow ones they lie below, as [x, y] in fractions
+ * of the free box, for two and one toy per row.
+ */
 const hero = $('#toys');
 hero.setAttribute('role', 'group'); hero.setAttribute('aria-label', 'Toys to drag around');
 const heroToy = (name, spots, options) => place(name, hero, ({ W, part }) => {
   const at = spots[W >= 960 ? 0 : W >= 620 ? 1 : 2];
   if (!at) return null;
-  const size = Math.max(70, Math.min(112, W * .08)), r = hero.getBoundingClientRect(), wide = Math.min(1360, W - 40);
-  return { x: (W - wide) / 2 + at[0] * (wide - size), y: r.top + scrollY + at[1] * (r.height - size), size };
+  const size = Math.max(70, Math.min(112, W * .08)), r = hero.getBoundingClientRect();
+  if (W < 960) return { x: 20 + at[0] * (W - 40 - size), y: r.top + scrollY + at[1] * (r.height - size), size };
+  const n = $('.hero ' + at[2]).getBoundingClientRect(), half = Math.min(W / 2, 1185), side = Math.sign(at[0]);
+  // the headline is as wide as the column, its words are not
+  const words = document.createRange(); words.selectNodeContents($('.hero ' + at[2]));
+  const wide = Math.max(...[...words.getClientRects()].map(q => Math.abs((side < 0 ? q.left : q.right) - W / 2)));
+  const beside = Math.abs(at[1]) < (n.height + size) / 2 + 30 ? wide + size / 2 + 28 : 0;
+  const off = Math.min(Math.max(Math.abs(at[0]) * half, beside), W / 2 - size / 2 - 12);
+  return { x: W / 2 + side * off - size / 2, y: n.top + scrollY + n.height / 2 + at[1] - size / 2, size };
 }, options);
-heroToy('duck', [[.08, .1], [.04, .06], [.04, .08]], { text: 'drag me!', line: 'curls', side: ['right', 'top'], delay: 700 });
-heroToy('mug', [[.42, .4], [.96, .2], [.96, .36]], { text: 'made with love', line: ['heart', 'curl'], side: ['right', 'left', 'bottom'], delay: 1100 });
-heroToy('egg', [[.9, .04], [.98, .62]], { text: 'a bit runny', line: 'wave', side: ['left', 'bottom'] });
-heroToy('cookie', [[.01, .8], [.04, .5], [.02, .66]], { text: 'who bit me?', line: 'swing', pen: 'sketch', side: ['right', 'top'] });
-heroToy('cactus', [[.31, 1], [.1, .98], [.94, .97]], { text: 'free hugs', line: 'zigzag', side: ['right', 'top', 'left'], delay: 1500 });
-heroToy('shroom', [[.72, .86], [.8, 1]], { text: 'not for pizza', line: 'curl', pen: 'dashed', side: ['right', 'left', 'top'] });
+heroToy('duck', [[-.8, 21, '.cta'], [.04, .06], [.04, .08]], { text: 'drag me!', line: 'curls', side: ['right', 'top'], delay: 700 });
+heroToy('mug', [[.555, 71, '.cta'], [.96, .2], [.96, .36]], { text: 'made with love', line: ['heart', 'curl'], side: ['right', 'left', 'bottom'], delay: 1100 });
+heroToy('egg', [[.797, -21, 'h1'], [.98, .62]], { text: 'a bit runny', line: 'wave', side: ['left', 'bottom'] });
+heroToy('cookie', [[.366, 334, '.cta'], [.04, .5], [.02, .66]], { text: 'who bit me?', line: 'swing', pen: 'sketch', side: ['right', 'top'] });
+heroToy('cactus', [[-.393, 334, '.cta'], [.1, .98], [.94, .97]], { text: 'free hugs', line: 'zigzag', side: ['right', 'top', 'left'], delay: 1500 });
+heroToy('shroom', [[-.645, -77, 'h1'], [.8, 1]], { text: 'not for pizza', line: 'curl', pen: 'dashed', side: ['right', 'left', 'top'] });
 
 /* left and right of the sections. Without a margin some of them move into the gap below their section. */
 const more = document.createElement('div');

@@ -23,7 +23,6 @@
 .neck > svg { position: absolute; z-index: 2; left: -8px; top: 0; width: 30px; height: 56px } .neck .down { display: none }
 .neck .bridge { transition: fill .15s; fill: var(--pill) } .neck .melt { fill: var(--mark) }
 .primary:hover + .neck .melt { fill: #ffe978 } .neck:has(+ .cmd:hover) .bridge:not(.melt) { fill: var(--pill-over) }
-.neck .buddy { left: 40px; top: -60px; width: 58px; height: 64px }
 .fan { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none }
 
 /* Only seen when the browser refuses to copy. Otherwise it is there for screen readers. */
@@ -31,8 +30,7 @@
 .said.shown { max-width: 40em; margin: -14px auto 20px; font-size: 16px; color: var(--soft); overflow-wrap: anywhere; user-select: all }
 
 @media (max-width: 760px) {
-  .cta { flex-direction: column; width: 100%; max-width: 420px; margin: 76px auto 22px }
+  .cta { flex-direction: column; width: 100%; max-width: 420px; margin: 44px auto 22px }
   .primary, .cmd { width: 100% } .cmd { height: auto; min-height: 56px; justify-content: space-between; gap: 6px; padding: 7px 7px 7px 18px } .cmd code { font-size: clamp(12.5px, 3.45vw, 15.5px) }
   .neck { position: static; width: auto; height: 14px } .neck > svg { left: calc(50% - 28px); top: 48px; width: 56px; height: 30px } .neck .side { display: none } .neck .down { display: block }
-  .neck .buddy { left: auto; right: 16px; top: -52px; width: 50px; height: 56px }
 }

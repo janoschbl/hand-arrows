@@ -5,7 +5,7 @@ import { LOGOS } from './logos.js';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* copy buttons */
-const said = $('.said'), buddy = $('.buddy'), timers = new Map();
+const said = $('.said'), timers = new Map();
 const show = (b, on) => { clearTimeout(timers.get(b)); b.classList.toggle('copied', on); if (on) timers.set(b, setTimeout(show, 1900, b, false)); };
 async function copy(b) {
   let ok = true;
@@ -14,7 +14,6 @@ async function copy(b) {
   requestAnimationFrame(() => { said.textContent = ok ? 'Copied' : b.dataset.copy; });
   if (!ok) { over = false; toggle(false); return; } // the text to copy by hand needs the room
   for (const o of document.querySelectorAll('[data-copy]')) show(o, o === b);
-  if (!calm.matches) buddy.animate([{ transform: 'none' }, { transform: 'scale(1.08, .86)', offset: .18 }, { transform: 'translateY(-16px) rotate(-7deg)', offset: .5 }, { transform: 'scale(1.07, .9)', offset: .82 }, { transform: 'none' }], { duration: 480, easing: 'ease-in-out' });
 }
 for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => copy(b));
 
@@ -31,7 +30,7 @@ const agents = [...fan.shadowRoot.querySelectorAll('svg > g')].map((el, i) => ({
 /** Free places for the badges on a line around the button, evenly spread, in px from its corner. None: no agents. */
 function places() {
   const b = button.getBoundingClientRect(), r = b.height / 2, w = b.width, gap = button.matches(':focus-visible') ? 12 : 7, box = e => e.getBoundingClientRect(), words = e => { const g = document.createRange(); g.selectNodeContents(e); return [...g.getClientRects()]; };
-  const firm = [...words($('h1')), ...words($('.lead')), box($('.cmd')), box(buddy), box($('#bull'))];
+  const firm = [...words($('h1')), ...words($('.lead')), box($('.cmd')), box($('#bull'))];
   // the box around a curl is mostly empty, so an arrow counts as a row of points
   const dots = e => { const m = e.getScreenCTM(), l = e.getAttribute('d') ? e.getTotalLength() : 0; return l && m ? Array.from({ length: 24 }, (_, i) => { const q = e.getPointAtLength(l * i / 23).matrixTransform(m); return { left: q.x, right: q.x, top: q.y, bottom: q.y }; }) : []; };
   const soft = [...document.querySelectorAll('.toy, [data-hand-arrow] text')].map(box).concat([...document.querySelectorAll('[data-hand-arrow] path')].flatMap(dots));
