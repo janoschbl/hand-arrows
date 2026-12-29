@@ -1,0 +1,28 @@
+{
+  "name": "hand-arrows",
+  "version": "0.1.0",
+  "description": "Hand-drawn notes with arrows that measure the page and always hit their target.",
+  "license": "MIT",
+  "author": "janoschbl",
+  "type": "module",
+  "repository": { "type": "git", "url": "git+https://github.com/janoschbl/hand-arrows.git" },
+  "homepage": "https://janoschbl.github.io/hand-arrows/",
+  "keywords": ["arrow", "annotation", "callout", "hand-drawn", "handwriting", "svg", "web-component", "coding-agent", "agent-skill"],
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" },
+    "./element": { "types": "./src/element.d.ts", "default": "./src/element.js" },
+    "./fonts/*": "./src/fonts/*",
+    "./package.json": "./package.json"
+  },
+  "types": "./src/index.d.ts",
+  "bin": { "hand-arrows": "bin/hand-arrows.mjs" },
+  "files": ["src", "bin", "skills"],
+  "sideEffects": ["./src/index.js", "./src/element.js"],
+  "scripts": {
+    "dev": "node test/serve.mjs 4400",
+    "test": "node test/element.mjs && node test/regressions.mjs && node test/behaviour.mjs && node test/fuzz.mjs 300 && node test/fuzz-pages.mjs 40"
+  },
+  "peerDependencies": { "playwright": ">=1.40" },
+  "peerDependenciesMeta": { "playwright": { "optional": true } },
+  "devDependencies": { "playwright": "^1.55.0" }
+}

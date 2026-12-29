@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokka Post: fresh coffee by mail</title>
+<meta name="description" content="Freshly roasted coffee, matched to your taste and posted through your letterbox every two weeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root {
+  --yellow: #ffcb2e;
+  --ink: #2b1710;
+  --pen: #2440b8;
+  --paper: #fffdf7;
+  --red: #c8321f;
+  --edge: max(24px, calc((100vw - 1120px) / 2));
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  position: relative;
+  font: 400 18px/1.55 "Bricolage Grotesque", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+h1, h2 { font-weight: 800; letter-spacing: -.03em; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(38px, 4.6vw, 60px); }
+p { text-wrap: pretty; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 4px; }
+
+/* Hero */
+.hero { background: var(--yellow); padding: 28px var(--edge) 72px; }
+.logo { font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+.hero-grid { display: grid; gap: 64px; margin-top: 56px; }
+h1 { font-size: clamp(40px, 12.8vw, 50px); }
+.lead { margin-top: 22px; max-width: 30em; font-size: clamp(18px, 1.5vw, 21px); }
+.cta { display: flex; margin-top: 34px; }
+.cta-main { display: flex; flex-direction: column; align-items: center; }
+.btn {
+  padding: 16px 26px; border-radius: 12px;
+  background: var(--ink); color: #fff;
+  font-weight: 700; line-height: 1.3; text-decoration: none; white-space: nowrap;
+  transition: background .15s;
+}
+.btn:hover { background: #4b2a1d; }
+.btn:active { transform: translateY(1px); }
+.gift { padding: 12px 8px; font-size: 16px; text-underline-offset: 4px; }
+.gift:hover { text-decoration-thickness: 2px; }
+
+/* Stamp */
+.art { position: relative; width: 280px; margin: 0 auto; }
+.stamp {
+  height: 340px; padding: 22px; background: var(--paper); transform: rotate(4deg);
+  --hole: radial-gradient(circle at center, #0000 6px, #000 6.5px);
+  --solid: linear-gradient(#000 0 0) center / calc(100% - 20px) calc(100% - 20px) no-repeat;
+  -webkit-mask: var(--solid), var(--hole) -10px -10px / 20px 20px;
+  mask: var(--solid), var(--hole) -10px -10px / 20px 20px;
+}
+.stamp svg { display: block; width: 100%; height: 100%; background: #f0765a; }
+.postmark { position: absolute; width: 200px; left: -26px; top: -14px; color: var(--ink); opacity: .75; transform: rotate(-12deg); }
+
+/* Handwritten notes; the arrows are drawn by the script below */
+.note {
+  font: 400 28px/1 "Gochi Hand", cursive;
+  color: var(--pen); white-space: nowrap;
+}
+#arrows { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+#arrows path { fill: none; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.note-try { align-self: flex-end; margin: 0 0 2px 24px; transform: rotate(-5deg); }
+
+/* Strength */
+.strength { padding: 88px var(--edge) 72px; }
+.strength > * { max-width: 720px; margin-inline: auto; }
+.strength h2, .strength .intro { text-align: center; }
+.intro { margin-top: 16px; }
+.level { display: block; margin-top: 44px; text-align: center; font-size: clamp(21px, 2.4vw, 28px); font-weight: 700; line-height: 1.25; }
+.slider { position: relative; margin-top: 18px; padding-bottom: 88px; }
+.ends { display: flex; justify-content: space-between; font-size: 16px; }
+input[type=range] {
+  --fill: 25%;
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: 48px; margin: 0;
+  background: none; cursor: grab; touch-action: pan-y;
+}
+input[type=range]:active { cursor: grabbing; }
+input[type=range]:focus-visible { outline: none; }
+input::-webkit-slider-runnable-track {
+  height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, var(--ink) var(--fill), #e9dcc6 var(--fill));
+}
+input::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--ink) var(--fill), #e9dcc6 var(--fill)); }
+input::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 32px; height: 32px; margin-top: -10px;
+  border: 4px solid var(--ink); border-radius: 50%; background: var(--yellow);
+}
+input::-moz-range-thumb {
+  box-sizing: border-box; width: 32px; height: 32px;
+  border: 4px solid var(--ink); border-radius: 50%; background: var(--yellow);
+}
+input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--pen); outline-offset: 2px; }
+input:focus-visible::-moz-range-thumb { outline: 3px solid var(--pen); outline-offset: 2px; }
+.note-drag { position: absolute; left: 0; bottom: 20px; }
+
+/* Cup */
+.cup-section { background: var(--ink); color: #fff6e6; padding: 72px var(--edge) 88px; }
+.cup-grid { display: grid; gap: 44px; justify-items: center; }
+.photo-wrap { position: relative; width: 300px; padding-top: 74px; }
+.note-smell { position: absolute; top: 0; left: 0; color: var(--yellow); transform: rotate(-4deg); }
+.photo { position: relative; width: 300px; height: 300px; border-radius: 50%; overflow: hidden; background: var(--yellow); }
+.photo i { position: absolute; border-radius: 50%; }
+.saucer { inset: 34px; background: #fff; box-shadow: 0 10px 0 #d99f10, inset 0 0 0 12px #f3ebdd; }
+.photo .handle { left: 196px; top: 137px; width: 56px; height: 26px; border-radius: 13px; background: var(--red); transform: rotate(35deg); transform-origin: -46px 13px; }
+.mug { inset: 76px; background: var(--red); }
+.coffee { inset: 87px; background: radial-gradient(circle at 42% 38%, #7a4426 0 30%, #5a2e19 62%, #c98a4b 64% 100%); }
+.shine { left: 112px; top: 106px; width: 34px; height: 14px; background: #e9b77c; transform: rotate(-32deg); }
+.cup-text { max-width: 30em; }
+.cup-text p { margin-top: 20px; }
+
+footer { padding: 28px var(--edge); font-size: 16px; }
+
+@media (max-width: 374px) {
+  :root { --edge: 10px; }
+  .note { font-size: 22px; }
+  .note-try { margin-left: 10px; }
+  .level { font-size: 19px; }
+}
+@media (min-width: 715px) { h1 { font-size: min(7vw, 96px); } }
+@media (min-width: 860px) {
+  .hero { padding-bottom: 104px; }
+  .hero-grid { grid-template-columns: 1.5fr 1fr; align-items: center; margin-top: 64px; }
+  .art { width: 320px; }
+  .stamp { height: 380px; }
+  .postmark { left: -60px; }
+  .note { font-size: 32px; }
+  .note-try { margin-left: 44px; }
+  .cup-section { padding-block: 88px 112px; }
+  .cup-grid { grid-template-columns: 300px 1fr; gap: 96px; align-items: center; max-width: 900px; margin: auto; }
+  .cup-text { padding-top: 74px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo">Mokka Post</div>
+  <div class="hero-grid">
+    <div>
+      <h1>Good coffee comes by post.</h1>
+      <p class="lead">We roast on Monday, pick the beans to match your taste, and drop them in your letterbox every two weeks.</p>
+      <div class="cta">
+        <div class="cta-main">
+          <a class="btn" id="start" href="#strength">Start your box</a>
+          <a class="gift" href="#gift">Give it as a gift</a>
+        </div>
+        <span class="note note-try" id="note-try">try this one!</span>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="stamp">
+        <svg viewBox="0 0 240 300">
+          <circle cx="120" cy="150" r="88" fill="#ffcb2e"/>
+          <path d="M165 112h32q9 0 8 9l-7 58" fill="none" stroke="#2b1710" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M76 100 58 86l20-2h84l-12 66H88z" fill="#fffdf7"/>
+          <path d="M120 84h42l-12 66h-30z" fill="#e6dccb"/>
+          <path d="M82 84q38-26 76 0z" fill="#2b1710"/><circle cx="120" cy="64" r="8" fill="#2b1710"/>
+          <path d="M84 150h72v13H84z" fill="#2b1710"/>
+          <path d="M88 163h64l16 73H72z" fill="#fffdf7"/>
+          <path d="M120 163h32l16 73h-48z" fill="#e6dccb"/>
+          <circle cx="101" cy="188" r="5" fill="#2b1710"/>
+          <text x="16" y="282" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="21" fill="#2b1710">Mokka Post</text>
+          <text x="224" y="282" text-anchor="end" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="21" fill="#2b1710">250 g</text>
+        </svg>
+      </div>
+      <svg class="postmark" viewBox="0 0 220 110" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="56" cy="55" r="48"/><circle cx="56" cy="55" r="33"/>
+        <path d="M108 30q14-10 28 0t28 0 28 0 24 0M110 47q14-10 28 0t28 0 28 0 22 0M110 64q14-10 28 0t28 0 28 0 22 0M108 81q14-10 28 0t28 0 28 0 24 0"/>
+        <text x="56" y="52" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="13" fill="currentColor" stroke="none">roasted</text>
+        <text x="56" y="67" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="13" fill="currentColor" stroke="none">Monday</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="strength" id="strength">
+    <h2><label for="range">How strong?</label></h2>
+    <p class="intro">Pick a number and we choose the roast. You can change it before every box.</p>
+    <output class="level" id="level" for="range">Strength 3, smooth and nutty</output>
+    <div class="slider" id="slider">
+      <div class="ends" aria-hidden="true"><span>1, gentle</span><span>9, fierce</span></div>
+      <input type="range" id="range" min="1" max="9" step="1" value="3" autocomplete="off" aria-valuetext="3, smooth and nutty">
+      <span class="note note-drag" id="note-drag">drag me!</span>
+    </div>
+  </section>
+
+  <section class="cup-section">
+    <div class="cup-grid">
+      <div class="photo-wrap">
+        <span class="note note-smell" id="note-smell">smells amazing</span>
+        <div class="photo" id="photo" role="img" aria-label="A red cup of coffee on a white saucer, seen from above">
+          <i class="saucer"></i><i class="handle"></i><i class="mug"></i><i class="coffee"></i><i class="shine"></i>
+        </div>
+      </div>
+      <div class="cup-text">
+        <h2>Four days from roaster to cup</h2>
+        <p>Each box holds 250 g of whole beans from a single farm, sealed the day they are roasted. It is slim enough for a letterbox, so you never have to wait in for it.</p>
+        <p id="gift">Sending it to someone else? We add a card with your message and leave the price out.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Mokka Post. Roasted on Mondays, posted on Tuesdays.</footer>
+
+<svg id="arrows" aria-hidden="true"></svg>
+
+<script>
+const $ = id => document.getElementById(id);
+const range = $('range'), slider = $('slider'), dragNote = $('note-drag');
+const KNOB = 32, GAP = 8;
+const tastes = ['light as tea', 'soft and floral', 'smooth and nutty', 'round and sweet', 'full and balanced',
+  'rich and chocolatey', 'dark and toasty', 'bold and smoky', 'wide awake'];
+
+// Position in page coordinates, so arrows stay put while scrolling.
+function box(el) {
+  const r = el.getBoundingClientRect(), b = document.body.getBoundingClientRect();
+  const x = r.left - b.left, y = r.top - b.top;
+  return { l: x, t: y, r: x + r.width, b: y + r.height, cx: x + r.width / 2, cy: y + r.height / 2 };
+}
+
+const paths = {};
+// Curve from a to tip through two control points, with an uneven pen-drawn head.
+function arrow(note, a, c1, c2, tip) {
+  const p = paths[note.id] ??= $('arrows').appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+  const back = Math.atan2(c2[1] - tip[1], c2[0] - tip[0]);
+  const barb = (turn, len) => [tip[0] + Math.cos(back + turn) * len, tip[1] + Math.sin(back + turn) * len];
+  p.setAttribute('d', `M${a}C${c1} ${c2} ${tip}M${barb(-.6, 14)}L${tip}L${barb(.5, 16)}`);
+  p.style.stroke = getComputedStyle(note).color;
+}
+
+function draw() {
+  // Button: up from the note, then left into the button's right edge.
+  const n = box($('note-try')), btn = box($('start'));
+  const s = [n.l + (n.r - n.l) * .55, n.t - 1], t = [btn.r + GAP, btn.cy];
+  arrow($('note-try'), s, [s[0] + 2, t[1] + 4], [t[0] + 34, t[1] - 8], t);
+
+  // Knob: the note travels with it and swaps sides past the middle.
+  const inp = box(range), f = (range.value - 1) / 8;
+  const knobX = inp.l + KNOB / 2 + (inp.r - inp.l - KNOB) * f;
+  const side = f > .5 ? -1 : 1, w = dragNote.offsetWidth;
+  const left = knobX - box(slider).l + (side > 0 ? 44 : -44 - w);
+  dragNote.style.transform = `translateX(${left}px) rotate(${-4 * side}deg)`;
+  const d = box(dragNote), kt = [knobX, inp.cy + KNOB / 2 + GAP];
+  const ds = [side > 0 ? d.l - 5 : d.r + 5, d.cy + 2];
+  arrow(dragNote, ds, [ds[0] - 22 * side, ds[1] + 4], [kt[0] - 3 * side, kt[1] + 30], kt);
+
+  // Cup: from the note's end round and down onto the circle's edge.
+  const m = box($('note-smell')), c = box($('photo')), R = (c.r - c.l) / 2, ang = -52 * Math.PI / 180;
+  const on = k => [c.cx + Math.cos(ang) * (R + k), c.cy + Math.sin(ang) * (R + k)];
+  const ms = [m.r + 6, m.cy - 2];
+  arrow($('note-smell'), ms, [ms[0] + 32, ms[1] - 6], on(44), on(GAP));
+}
+
+function update() {
+  const v = +range.value, f = (v - 1) / 8, taste = tastes[v - 1];
+  $('level').textContent = `Strength ${v}, ${taste}`;
+  range.setAttribute('aria-valuetext', `${v}, ${taste}`);
+  range.style.setProperty('--fill', `calc(${KNOB / 2}px + (100% - ${KNOB}px) * ${f})`);
+  draw();
+}
+range.addEventListener('input', update);
+new ResizeObserver(draw).observe(document.body);
+document.fonts.ready.then(draw);
+update();
+</script>
+</body>
+</html>

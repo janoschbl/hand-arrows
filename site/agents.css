@@ -1,0 +1,32 @@
+/* the check, told as a short story with a laptop and a phone */
+.agents { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 36px 48px; align-items: center }
+.agents .words p { margin-top: 14px }
+.run { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; padding: 10px 16px; min-height: 52px; max-width: 100%; text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; font-size: 16px; line-height: 1.4 }
+.run:hover { background: var(--press) } .run:active { translate: 0 1px } .run svg { flex: none } .run code span { white-space: nowrap }
+.more { display: flex; gap: 20px }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.steps button { width: 100%; height: 100%; min-height: 48px; padding: 8px 10px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; font-size: 17px; line-height: 1.2 }
+.steps button:hover { background: var(--press) } .steps [aria-current] { background: var(--mark) !important; border-color: #1a1f3d; color: #1a1f3d; font-weight: 500 }
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 16px 28px; align-items: end; margin-top: 26px }
+.phone { border: 4px solid #1a1f3d; border-radius: 30px; padding: 10px 10px 0; background: #ff8f8a }
+.laptop { padding: 15px 30px 0 } .laptop .screen { box-shadow: 0 0 0 8px #ffd23f, 0 0 0 12px #1a1f3d }
+.laptop .mood { position: relative; width: calc(100% + 60px); height: 42px; margin: 8px -30px 0; padding: 1px 0 4px; background: #ffd23f; border: 4px solid #1a1f3d; border-radius: 8px 8px 22px 22px }
+/* the page on the screen is a light one in both themes */
+.screen { --text: #1a1f3d; position: relative; overflow: hidden; background: #fff; color: #1a1f3d; border: 3px solid #1a1f3d; border-radius: 12px; line-height: 1.2 }
+.laptop .screen { height: 222px } .phone .screen { height: 292px; border-radius: 18px }
+.screen .mug { position: absolute; width: 104px; left: 14px; top: 52px } .screen div { position: absolute; left: 132px; top: 42px }
+.phone .mug { width: 78px; left: 8px; top: 8px } .phone .screen div { left: 16px; top: 94px }
+.screen b { display: block; font-weight: 600; font-size: 21px } .price { display: inline-block; font-size: 30px; font-weight: 600 }
+.buy { display: table; margin-top: 8px; padding: 8px 20px; border-radius: 11px; background: #2337c6; color: #fff; font-weight: 600; font-size: 17px }
+.mood { display: block; width: 44px; height: 34px; margin: 3px auto 5px } .mood .sad { display: none }
+.agents [data-ok=false] .mood .sad { display: inline } .agents [data-ok=false] .mood .glad { display: none }
+.guess { position: absolute; left: 0; top: 0; overflow: visible; color: #d92b23 }
+.verdict { min-height: 74px; font-weight: 500; font-size: 18px } .verdict:not([data-ok]) .badge { display: none } .verdict:not([data-ok]) { justify-content: center; text-align: center; color: var(--soft) }
+.story[data-step="3"] .guess { display: none }
+@media (max-width: 860px) { .agents { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 620px) {
+  .steps button { font-size: 16px; padding: 8px 6px }
+  .desk { grid-template-columns: 190px minmax(0, 1fr); gap: 20px 16px } .phone { order: 1 } .verdict.small { order: 2; align-self: center; flex-direction: column; text-align: center }
+  .laptop { order: 3; grid-column: 1/-1 } .verdict.wide { order: 4; grid-column: 1/-1 }
+}
+@media (max-width: 350px) { .laptop .mug { width: 66px; left: 8px; top: 60px } .laptop .screen div { left: 80px } .desk { grid-template-columns: 178px minmax(0, 1fr); gap: 20px 10px } }

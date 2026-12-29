@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hand-arrows, all styles</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--paper:#fff;--edge:#dfe8f8;--soft:#555c80;--ink:#2337c6}
+@media(prefers-color-scheme:dark){:root{--paper:#17352c;--edge:#285044;--soft:#b4c9bd;--ink:#fff}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1px;background:var(--edge);border-bottom:1px solid var(--edge)}
+.c{position:relative;height:260px;background:var(--paper);overflow:hidden}.c>small{position:absolute;left:12px;top:8px;color:var(--soft)}
+.c>b{position:absolute;width:84px;height:44px;border-radius:12px;background:#ffd23f;color:#1a1f3d;display:grid;place-items:center;font-weight:600}
+</style><main></main>
+<script type="module">
+// Every line with every pen, then every head. ?side=left, ?seed=3 and ?text=hello change all of them.
+import { annotate } from '../src/index.js';
+const q = new URLSearchParams(location.search), main = document.querySelector('main'), lines = ['arc', 'swing', 'wave', 'curl', 'curls', 'heart', 'zigzag'];
+const spots = { left: 'right:24px;top:120px', right: 'left:24px;top:120px', top: 'left:50%;translate:-50%;bottom:16px', bottom: 'left:50%;translate:-50%;top:36px' }, side = q.get('side') || 'left';
+const cell = o => { const c = document.createElement('div'); c.className = 'c'; c.innerHTML = `<small>${o.line}, ${o.pen || 'pen'}, ${o.head || 'open'}</small><b style="${spots[side]}">this</b>`; main.append(c); annotate({ target: c.querySelector('b'), container: c, text: q.get('text') || 'look here', side, seed: +q.get('seed') || undefined, size: 26, ...o }); };
+for (const pen of ['pen', 'brush', 'sketch', 'dashed', 'dotted']) for (const line of lines) cell({ line, pen });
+for (const head of ['solid', 'hatched']) for (const line of lines) cell({ line, head });
+</script></html>

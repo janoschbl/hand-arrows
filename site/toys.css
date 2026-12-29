@@ -1,0 +1,13 @@
+.toys { height: 600px; margin-top: 28px }
+.toy { position: absolute; padding: 0; border: 0; background: none; touch-action: none; cursor: grab; border-radius: 30px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none }
+.toy svg { display: block; width: 100%; height: auto; pointer-events: none; transition: rotate .2s, scale .2s }
+.toy:hover svg, .toy:focus-visible svg { rotate: -4deg } .toy.held { cursor: grabbing; z-index: 3 } .toy.held svg { scale: 1.07; rotate: 5deg }
+/* may lie on any section: above the cards, below the notes (5) */
+.toy.loose { left: 0; top: 0; z-index: 3 } .toy.loose.held, .toy.loose:focus-visible { z-index: 4 }
+.more-toys { position: absolute; left: 0; top: 0; width: 0; height: 0 }
+.toy-notes { position: absolute; inset: 0; overflow: hidden; pointer-events: none }
+/* see wall() and rests() in toy.js */
+.walls { position: absolute; inset: 0; overflow: hidden; visibility: hidden; pointer-events: none }
+.walls div, .walls b { position: absolute; left: 0; top: 0 } .walls b { border: 1px solid } .walls i { position: absolute; border: 20px solid } .walls i:nth-child(1), .walls i:nth-child(2) { left: 0; right: 0 } .walls i:nth-child(3), .walls i:nth-child(4) { top: 0; bottom: 0 }
+.walls i:nth-child(1) { top: 0 } .walls i:nth-child(2) { bottom: 0 } .walls i:nth-child(3) { left: 0 } .walls i:nth-child(4) { right: 0 }
+@media (max-width: 959px) { .toys { height: 640px } }

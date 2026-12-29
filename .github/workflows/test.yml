@@ -1,0 +1,21 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { browser: [chromium, firefox, webkit] }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium ${{ matrix.browser }}
+      - run: node test/element.mjs --browser ${{ matrix.browser }}
+      - run: node test/behaviour.mjs --browser ${{ matrix.browser }}
+      - run: node test/fuzz.mjs 200 1 --browser ${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        run: node test/regressions.mjs && node test/fuzz-pages.mjs 25

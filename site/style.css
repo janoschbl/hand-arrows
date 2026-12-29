@@ -1,0 +1,45 @@
+@font-face { font-family: Hand; src: url(lib/fonts/hand.woff2); font-display: block }
+@font-face { font-family: Fredoka; src: url(fredoka.woff2); font-weight: 300 700; font-display: swap }
+
+/* Squared school paper, a blue pen and a red one. In the dark it is a blackboard with chalk. */
+:root {
+  --paper: #fff; --grid: #dfe8f8; --text: #1a1f3d; --soft: #555c80; --ink: #2337c6; --red: #e0322a; --card: #fff; --line: #cfd9ee; --press: #eef3fd; --mark: #ffe04a;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --paper: #17352c; --grid: #1f4338; --text: #f2f7f0; --soft: #b4c9bd; --ink: #fff; --red: #ff9a86; --card: #1c3f34; --line: #3a6153; --press: #285044; --mark: #ffe04a; color-scheme: dark } }
+:root[data-theme=dark] { --paper: #17352c; --grid: #1f4338; --text: #f2f7f0; --soft: #b4c9bd; --ink: #fff; --red: #ff9a86; --card: #1c3f34; --line: #3a6153; --press: #285044; --mark: #ffe04a; color-scheme: dark }
+
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 24px }
+body { background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 26px; color: var(--text); font: 400 18px/1.55 Fredoka, system-ui, sans-serif; overflow-x: hidden }
+body::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0/26px 100%; z-index: -1 }
+html { background: var(--paper) } body { position: relative; isolation: isolate }
+a { color: inherit; text-underline-offset: 4px } a:hover { color: var(--ink) }
+button, input { font: inherit; color: inherit } button { cursor: pointer }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+h1, h2 { font-weight: 600; letter-spacing: -.01em; text-wrap: balance }
+h1 { font-size: clamp(46px, 9vw, 108px); line-height: .98 }
+h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.08 }
+p { text-wrap: pretty }
+code, pre { font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, monospace; font-size: .86em }
+
+header, main > section, footer { width: min(1180px, 100% - 40px); margin-inline: auto }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 }
+.brand { white-space: nowrap; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 21px; text-decoration: none }
+nav { display: flex; gap: 28px } nav a { text-decoration: none; color: var(--soft) }
+.right { display: flex; align-items: center; gap: 8px }
+.gh { display: flex; align-items: center; gap: 8px; text-decoration: none; padding: 9px 12px; border-radius: 12px } .gh:hover, .theme:hover { background: var(--press) }
+.theme { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: none }
+
+.hero { position: relative; text-align: center; padding: clamp(84px, 11vw, 128px) 0 0 }
+.bull { display: inline-block; width: .86em; height: .86em; vertical-align: -.1em; border-radius: 50% } .bull svg { display: block; width: 100%; height: 100% }
+.lead { max-width: 34em; margin: 26px auto 0; font-size: clamp(18px, 2vw, 21px); color: var(--soft) }
+
+main > section + section { margin-top: clamp(96px, 12vw, 168px) }
+
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(96px, 12vw, 150px); padding: 24px 0 36px; font-size: 16px; color: var(--soft) }
+
+
+@media (max-width: 620px) { nav { display: none } header, main > section, footer { width: calc(100% - 32px) } .hero { padding-top: 104px } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }

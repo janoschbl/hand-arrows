@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hand-arrows, five arrows that went wrong</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Hand;src:url(../src/fonts/hand.woff2);font-display:block}
+@font-face{font-family:Fredoka;src:url(../site/fredoka.woff2);font-weight:300 700}
+/* paper, and a blackboard in the dark */
+:root{color-scheme:light dark;--paper:#fff;--text:#1a1f3d;--soft:#555c80;--ink:#2337c6;--red:#e0322a;--card:#f6f9ff;--edge:#cfd9ee;--box:#dbe4f7;--button:#2337c6}
+@media(prefers-color-scheme:dark){:root{--paper:#17352c;--text:#f2f7f0;--soft:#b4c9bd;--ink:#fff;--red:#ff9a86;--card:#1c3f34;--edge:#3a6153;--box:#2f5a4c;--button:#10261f}}
+*{box-sizing:border-box;margin:0}body{background:var(--paper);color:var(--text);font:17px/1.4 Fredoka,system-ui,sans-serif}
+main{display:grid;grid-template-columns:190px 420px 420px;gap:14px 18px;width:max-content;margin:auto;padding:28px;align-items:center}
+h2{font-size:19px;font-weight:600}p.why{color:var(--soft);font-size:16px;padding-right:6px}
+.s{position:relative;width:420px;height:206px;border:1.5px solid var(--edge);border-radius:20px;overflow:hidden;background:var(--card)}
+.s>*{position:absolute}.s .btn{background:var(--button);color:#fff;border:0;border-radius:14px;font:600 21px Fredoka;display:grid;place-items:center}
+.old{left:0;top:0;overflow:visible;color:var(--red);fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.old text{fill:currentColor;stroke:none;font:29px Hand}
+.new{color:var(--ink)}.new>:not([data-hand-arrow]):not(.btn){color:var(--text)}
+input{appearance:none;left:36px;top:98px;width:348px;height:44px;margin:0;background:none;pointer-events:none}input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--edge)}input::-webkit-slider-thumb{appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:#ffd23f;border:3px solid #1a1f3d}input::-moz-range-track{height:8px;border-radius:4px;background:var(--edge)}input::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border-radius:50%;background:#ffd23f;border:3px solid #1a1f3d}
+.box{border-radius:6px;background:var(--box)}.free{background:#ffd23f}
+</style><main><i></i><h2>Placed by an agent</h2><h2>Placed by hand-arrows</h2></main>
+<script type="module">
+// Five arrows from real projects, all placed by coding agents, redrawn here with other content.
+// The red arrows keep the geometry of the originals. The blue ones are placed live.
+import { annotate, check, settled } from '../src/index.js';
+const at = (l, t, w, h) => `left:${l}px;top:${t}px;width:${w}px;height:${h}px`, main = document.querySelector('main');
+const old = (text, x, y, shaft, head) => `<svg class="old" width="1" height="1"><path d="${shaft}"/><path d="${head}"/><text x="${x}" y="${y}" transform="rotate(-5 ${x} ${y})">${text}</text></svg>`;
+const cases = [
+  ['Squeezed in', 'There is no room between label and knob, and the head hides behind the knob.', `<b style="left:36px;top:36px;font-size:20px">4 cups, medium roast</b>OLD<input class="t" type="range" min="0" max="8" value="2" tabindex="-1" aria-label="Cups">`, old('drag me!', 176, 92, 'M172 84C152 79 138 90 132 114', 'M121 98L132 114L149 101'), { text: 'drag me!', side: ['bottom', 'right'], thumb: 34 }],
+  ['Wrong neighbour', 'The tip lands beside the free box, on one that is taken.', Array.from({ length: 12 }, (_, i) => `<i class="box ${i === 7 ? 'free t' : ''}" style="${at(28 + i % 4 * 94, 34 + (i / 4 | 0) * 50, 82, 38)}"></i>`).join('') + 'OLD', old('this one is free', 96, 40, 'M232 48C226 82 236 100 280 112', 'M264 98L280 112L262 121'), { text: 'this one is free', side: ['left', 'bottom', 'right'] }],
+  ['Points at nothing', 'It starts inside its own text and ends next to the button.', `<span style="left:0;right:0;top:20px;text-align:center">Press start and watch the kettle.</span>OLD<button class="btn t" style="${at(150, 108, 130, 62)}">Start</button>`, old('click here!', 184, 92, 'M196 84C160 82 134 98 126 126', 'M121 108L126 126L144 114'), { text: 'click here!', side: ['right', 'left'] }],
+  ['Slides past', 'The tip runs along the side of the button instead of into it.', `<button class="btn t" style="${at(70, 66, 164, 76)}">Start</button>OLD<u style="left:92px;top:160px">order directly</u>`, old('click here!', 300, 72, 'M294 74C262 72 248 92 246 126', 'M240 104L246 126L265 113'), { text: 'click here!', side: ['right'] }],
+  ['Grazes the edge', 'The tip touches a round shape from the side.', `<i class="t" style="${at(180, 26, 190, 190)};border-radius:50%;background:var(--button)"></i>OLD`, old('try me!', 34, 62, 'M110 72C116 100 150 108 196 90', 'M172 80L196 90L180 107'), { text: 'try me!', side: 'left' }],
+];
+for (const [title, why, html, svg, o] of cases) {
+  main.insertAdjacentHTML('beforeend', `<div><h2>${title}</h2><p class="why">${why}</p></div><div class="s">${html.replace('OLD', svg)}</div><div class="s new">${html.replace('OLD', '')}</div>`);
+  const s = main.lastElementChild; annotate({ target: s.querySelector('.t'), container: s, size: 30, ...o });
+}
+await settled(); document.title += check().ok ? ', check: ok' : ', check: failed';
+</script></html>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokka Post: fresh coffee by mail</title>
+<meta name="description" content="Freshly roasted coffee in your letterbox every month, as strong as you like it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root { --ink: #2b1510; --yellow: #ffc72e; --paper: #fffdf8; --red: #c8321a; --rose: #f7d3cb; --pad: clamp(20px, 6vw, 96px); }
+* { box-sizing: border-box; margin: 0; }
+body { font: 400 18px/1.55 "Bricolage Grotesque", system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+h1, h2 { font-weight: 800; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 6.1vw, 88px); }
+h2 { font-size: clamp(38px, 4.6vw, 64px); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: var(--pad); }
+
+.top { background: var(--yellow); }
+.brand { display: inline-block; padding-block: 24px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+.hero { display: grid; gap: 24px 64px; padding-block: 32px 64px; }
+.hero p { max-width: 32ch; margin: 24px 0 32px; font-size: 20px; }
+.button { display: inline-block; padding: 17px 28px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; transition: background .15s; }
+.button:hover { background: var(--red); }
+.gift { display: table; margin-top: 10px; padding: 10px 0; font-size: 16px; text-underline-offset: 4px; }
+/* free space for the handwritten note under the two links */
+.actions { padding-bottom: 96px; }
+
+/* postage stamp: the round bites are a mask on the paper */
+.stamp { --r: 9px; justify-self: center; width: min(100%, 300px); padding: 24px; background: var(--paper); transform: rotate(4deg);
+  mask: conic-gradient(#000 0 0) center / calc(100% - 2 * var(--r)) calc(100% - 2 * var(--r)) no-repeat, radial-gradient(circle at center, #0000 calc(var(--r) * .7), #000 calc(var(--r) * .7 + .5px)) calc(var(--r) * -1.25) calc(var(--r) * -1.25) / calc(var(--r) * 2.5) calc(var(--r) * 2.5) round; }
+.stamp svg { display: block; width: 100%; background: var(--red); }
+
+.strength { padding-block: 88px 24px; }
+.strength .wrap { max-width: 900px; }
+.strength output { display: block; min-height: 2.6em; margin-top: 20px; font-size: 22px; line-height: 1.3; }
+.strength output b { font-weight: 800; }
+input[type=range] { appearance: none; display: block; width: 100%; height: 32px; margin: 16px 0 0; background: none; cursor: grab; }
+input[type=range]:active { cursor: grabbing; }
+input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--yellow), var(--red), var(--ink)); }
+input[type=range]::-moz-range-track { height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--yellow), var(--red), var(--ink)); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -11px; border: 6px solid var(--ink); border-radius: 50%; background: var(--paper); }
+input[type=range]::-moz-range-thumb { box-sizing: border-box; width: 32px; height: 32px; border: 6px solid var(--ink); border-radius: 50%; background: var(--paper); }
+/* free space for "drag me!" */
+.room { height: 152px; }
+
+.roast { background: var(--rose); padding-block: 72px; }
+.roast .wrap { display: grid; gap: 0; }
+.roast p { max-width: 42ch; margin-top: 20px; }
+/* free space for "smells amazing" above the cup */
+.cup { width: min(100%, 300px); aspect-ratio: 1; margin: 168px auto 0; border-radius: 50%; background: var(--yellow); }
+.cup svg { display: block; width: 100%; }
+
+footer { padding-block: 32px; font-size: 15px; }
+
+@media (min-width: 860px) {
+  .hero { grid-template-columns: 1fr minmax(280px, 380px); align-items: center; padding-block: 40px 72px; }
+  .stamp { width: 100%; }
+  .actions { padding-bottom: 24px; }
+  .strength { padding-top: 120px; }
+  .roast { padding-block: 112px; }
+  .roast .wrap { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+  .cup { width: 300px; margin: 0; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Mokka Post</a>
+    <div class="hero">
+      <div>
+        <h1>Good coffee comes by post.</h1>
+        <p>Every month we roast a new bean and drop it through your letterbox two days later.</p>
+        <div class="actions">
+          <a class="button" id="start" href="#strength">Start your box</a>
+          <a class="gift" href="#gift">Give it as a gift</a>
+        </div>
+      </div>
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 240 290">
+          <g fill="#ffc72e"><path d="M78 128h84l18 104H60z"/><path d="M84 122 74 72h92l-10 50z"/><path d="M74 72 48 84l30 16zM88 66q32-26 64 0z"/><circle cx="120" cy="44" r="8"/></g>
+          <path d="M166 82h34v66" fill="none" stroke="#2b1510" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M78 119h84v12H78z" fill="#2b1510"/>
+          <path d="m102 131-10 101M138 131l10 101" stroke="#c8321a" stroke-width="3"/>
+          <text x="20" y="270" fill="#fffdf8" font-size="17" font-weight="800">MOKKA POST</text><text x="220" y="270" text-anchor="end" fill="#fffdf8" font-size="17" font-weight="800">250 g</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="strength" id="strength">
+    <div class="wrap">
+      <h2 id="how">How strong?</h2>
+      <output for="level" id="label"><b>Strength 3</b>, smooth and nutty</output>
+      <input type="range" id="level" min="1" max="9" value="3" aria-labelledby="how" aria-valuetext="Strength 3, smooth and nutty">
+      <div class="room"></div>
+    </div>
+  </section>
+
+  <section class="roast">
+    <div class="wrap">
+      <div>
+        <h2>Roasted on Monday, brewed on Thursday</h2>
+        <p>We roast in small batches and post the same afternoon. Your bag arrives while the beans are at their best, with a card that tells you who grew them and how to brew them.</p>
+      </div>
+      <div class="cup" id="cup" role="img" aria-label="A cup of coffee seen from above">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <circle cx="150" cy="150" r="108" fill="#fffdf8"/><circle cx="150" cy="150" r="82" fill="#f0e2d3"/>
+          <path d="M202 202l30 30" stroke="#fffdf8" stroke-width="22" stroke-linecap="round"/>
+          <circle cx="150" cy="150" r="70" fill="#fffdf8"/><circle cx="150" cy="150" r="60" fill="#5a2c1a"/>
+          <path d="M150 190c-52-34-38-68-16-66 10 1 16 10 16 16 0-6 6-15 16-16 22-2 36 32-16 66z" fill="#e9b98a"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap" id="gift">Mokka Post. Gift boxes come with a handwritten card.</footer>
+
+<hand-arrow for="#start" text="try this one!" line="curl" side="right bottom"></hand-arrow>
+<hand-arrow id="drag" for="#level" thumb="32" text="drag me!" line="curl" side="bottom"></hand-arrow>
+<hand-arrow for="#cup" text="smells amazing" line="curl" side="right top"></hand-arrow>
+
+<script type="module" src="../../src/element.js"></script>
+<script>
+const tastes = ['light as tea', 'soft and floral', 'smooth and nutty', 'round and sweet', 'chocolate and caramel', 'full and toasty', 'dark and spicy', 'bold and smoky', 'wide awake until Friday'];
+const level = document.querySelector('#level'), label = document.querySelector('#label');
+function show() {
+  const taste = tastes[level.value - 1];
+  label.innerHTML = `<b>Strength ${level.value}</b>, ${taste}`;
+  level.setAttribute('aria-valuetext', `Strength ${level.value}, ${taste}`);
+}
+show(); // the browser may restore an earlier value on reload
+level.addEventListener('input', show);
+level.addEventListener('input', () => { document.querySelector('#drag').hidden = true; }, { once: true });
+</script>
+</body>
+</html>

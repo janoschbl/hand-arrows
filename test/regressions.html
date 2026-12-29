@@ -1,0 +1,39 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The five reported failures</title>
+<style>
+@font-face{font-family:Hand;src:url(../src/fonts/hand.woff2);font-display:block}
+*{box-sizing:border-box;margin:0}body{background:#07110d;color:#eef6f1;font:17px/1.5 system-ui,sans-serif}
+.hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column}
+input[type=range]{appearance:none;width:100%;height:48px;background:none;display:block}
+input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#43524b}
+input::-webkit-slider-thumb{appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:50%;background:#fff}
+.big{display:inline-flex;align-items:center;min-height:84px;padding:0 44px;border:0;border-radius:16px;background:#fff;color:#06120c;font:600 27px system-ui}
+.mid{margin:auto;text-align:center;padding:20px}.alt{display:block;width:max-content;margin:22px auto 0;color:#cfe0d6}
+.proof{display:flex;gap:6px 26px;flex-wrap:wrap;margin-top:34px;font-size:15px}
+.clock{width:min(470px,72vw);aspect-ratio:1;border-radius:50%;background:#06120c;display:grid;place-items:center;font:600 110px system-ui;margin:auto}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+</style><section class="hero"></section>
+<script type="module">
+import { annotate } from '../src/index.js';
+const n = +(new URLSearchParams(location.search).get('n') ?? 1), hero = document.querySelector('.hero');
+if (n === 1) { // squeezed between the plan label and the slider knob
+  hero.innerHTML = `<div style="margin:auto 0 74px;padding:0 min(71px,5vw)"><label style="font:600 24px system-ui">4 Kerne, 8 GB RAM, 75 GB NVMe</label><input type="range" min="0" max="6" value="1" style="margin-top:38px;max-width:763px"><div class="proof"><span>4,6 bei 20 Bewertungen auf Trustpilot</span><span>Hosted in Germany</span><span>DDoS-Schutz inklusive</span></div></div>`;
+  annotate({ target: 'input', thumb: 36, text: 'zieh mich!', side: ['right', 'top'], avoid: 'label' });
+}
+if (n === 2) { // a rack in perspective, drawn in a canvas
+  const cv = document.createElement('canvas'); hero.append(cv);
+  const quad = () => { const w = innerWidth, h = innerHeight; return [[w * .68, h * .42], [w * .97, h * .395], [w * .97, h * .425], [w * .68, h * .452]]; };
+  const c = cv.getContext('2d'); cv.width = innerWidth; cv.height = innerHeight;
+  for (let k = 0; k < 4; k++) { c.fillStyle = '#0d2219'; c.fillRect(innerWidth * (k * .25 - .06), innerHeight * .2, innerWidth * .2, innerHeight * .6); }
+  c.fillStyle = '#7fe3ff'; c.beginPath(); quad().forEach(p => c.lineTo(...p)); c.fill();
+  annotate({ target: () => ({ points: quad() }), text: 'der hier ist noch frei', side: ['top', 'left'] });
+}
+if (n === 3 || n === 4) { // the start button, on a phone and on a desktop
+  hero.innerHTML = `<div class="mid"><p style="font-size:20px">Klick auf Start und sieh zu, was in dieser Minute passiert.</p><button class="big" style="margin-top:${n === 3 ? 90 : 34}px">Start</button><a class="alt" href="#">Direkt bestellen, ab 4,45 € im Monat</a><div class="proof" style="justify-content:center"><span>4,6 bei 20 Bewertungen auf Trustpilot</span><span>Hosted in Germany</span><span>DDoS-Schutz inklusive</span></div></div>`;
+  annotate({ target: '.big', text: 'klick hier!', side: ['right', 'top'], avoid: ['p', '.alt'] });
+}
+if (n === 5) { // the round clock
+  document.body.style.background = '#22a35a'; hero.style.color = '#06120c';
+  hero.innerHTML = '<div class="clock"><span style="color:#fff">60</span></div>';
+  annotate({ target: '.clock', text: 'klick mich!', side: 'left' });
+}
+</script></html>

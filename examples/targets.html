@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hand-arrows, difficult targets</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Hand;src:url(../src/fonts/hand.woff2);font-display:block}
+:root{color-scheme:light dark;--paper:#fff;--text:#1a1f3d;--soft:#555c80;--ink:#2337c6;--card:#f6f9ff;--edge:#cfd9ee}
+@media(prefers-color-scheme:dark){:root{--paper:#17352c;--text:#f2f7f0;--soft:#b4c9bd;--ink:#fff;--card:#1c3f34;--edge:#3a6153}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:36px 24px;width:min(1400px,100% - 32px);margin:32px auto 80px}
+h2{font-size:16px;font-weight:500;margin:0 0 8px}section{min-width:0}
+.stage{position:relative;height:320px;border:1.5px solid var(--edge);border-radius:20px;overflow:hidden;display:grid;place-items:center;background:var(--card);color:var(--text)}
+.b{display:inline-block;border:0;background:#ffd23f;color:#1a1f3d;font:600 20px system-ui;padding:16px 34px;border-radius:14px;text-decoration:none}
+.round{width:150px;height:150px;border-radius:50%;padding:0}.pill{border-radius:99px}
+input[type=range]{appearance:none;width:80%;height:44px;background:none}input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--edge)}input::-webkit-slider-thumb{appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:#ffd23f}
+input::-moz-range-track{height:8px;border-radius:4px;background:var(--edge)}input::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:#ffd23f}
+.light{background:#22a35a;color:#06120c}canvas{position:absolute;inset:0;width:100%;height:100%}
+#out{white-space:pre-wrap;font:13px/1.6 ui-monospace,monospace;color:var(--soft);width:min(1400px,100% - 32px);margin:auto;padding-bottom:40px}
+</style><main></main><div id="out"></div>
+<script type="module">
+import { annotate, check, settled } from '../src/index.js';
+const main = document.querySelector('main');
+/** title, html of the stage, options, class, code that runs afterwards */
+const cases = [
+  ['Button', '<button class="b t">Start</button>', { text: 'click here!' }],
+  ['Round target', '<button class="b round t">60</button>', { text: 'click me!', side: 'left' }, 'light'],
+  ['Pill', '<button class="b pill t">Order now</button>', { text: 'new', side: 'top' }],
+  ['Slider, points at the knob', '<input class="t" type="range" min="0" max="6" value="2">', { text: 'drag me!', thumb: 32, side: ['top', 'right'] }],
+  ['Below the target', '<button class="b t" style="align-self:start;margin-top:30px">Top</button>', { text: 'start here', side: 'bottom' }],
+  ['Target in the corner', '<button class="b t" style="place-self:end;margin:14px">Next</button>', { text: 'this way', side: 'right' }],
+  ['Little space next to text', '<div style="text-align:center;padding:16px"><h3 style="font-size:26px;margin:0 0 70px">Your coffee in 60 seconds</h3><button class="b t">Start</button><p>Order directly, from 4 € a month</p></div>', { text: 'click here!' }],
+  ['Long text wraps', '<button class="b t">Try it</button>', { text: 'this one is free and you do not need a card' }],
+  ['Rotated target', '<button class="b t" style="rotate:-18deg">Tilted</button>', { text: 'this works too', side: 'right' }],
+  ['Scaled frame', '<div style="scale:.7;width:140%;height:140%;display:grid;place-items:center;position:relative" class="c"><button class="b t">Small</button></div>', { text: 'scales along', inner: true }],
+  ['Link over two lines', '<p style="width:240px;font-size:20px">Everything else is in <a class="t" href="#x">our detailed guide for people</a> who are new here.</p>', { text: 'read this' }],
+  ['Moving target in a canvas', '<canvas></canvas>', { text: 'catch me!', canvas: true }],
+  ['Surface in perspective', '<canvas></canvas>', { text: 'this one is free', quad: true, side: 'top' }],
+  ['Three notes', '<div style="display:flex;gap:70px"><button class="b t">A</button><button class="b t2">B</button><button class="b t3">C</button></div>', { text: 'first this', side: 'top', more: [['.t2', 'then this', 'bottom'], ['.t3', 'done!', 'top']] }],
+  ['Target that changes its size', '<button class="b t">Start</button>', { text: 'click here!', grow: true }],
+  ['No space: nothing is better than wrong', '<div class="b t" style="width:96%;height:94%;display:grid;place-items:center">Huge</div>', { text: 'no room' }],
+];
+for (const [title, html, o, cls = ''] of cases) {
+  const s = document.createElement('section'); s.innerHTML = `<h2>${title}</h2><div class="stage ${cls}">${html}</div>`; main.append(s);
+  const stage = s.querySelector('.stage'), { inner, canvas, quad, more, grow, ...rest } = o, cv = s.querySelector('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let target = s.querySelector('.t');
+  if (canvas || quad) {
+    const c = cv.getContext('2d'), size = () => { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }; size(); new ResizeObserver(() => { size(); draw(1000); }).observe(cv);
+    let ball = [0, 0]; const pts = () => { const w = cv.clientWidth, h = cv.clientHeight; return [[w * .5, h * .55], [w * .92, h * .48], [w * .92, h * .6], [w * .5, h * .72]]; };
+    const draw = t => { c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = '#6fe0a0'; c.beginPath(); if (quad) pts().forEach(p => c.lineTo(...p)); else { ball = [cv.width * (.5 + .22 * Math.sin(t / 1400)), cv.height * (.55 + .12 * Math.cos(t / 900))]; c.arc(...ball, 26, 0, 7); } c.fill(); if (canvas && !still) requestAnimationFrame(draw); }; draw(1000);
+    target = () => { const r = cv.getBoundingClientRect(); return quad ? { points: pts().map(p => [p[0] + r.left, p[1] + r.top]) } : { left: r.left + ball[0] - 26, top: r.top + ball[1] - 26, width: 52, height: 52, shape: 'circle' }; };
+  }
+  annotate({ target, container: inner ? s.querySelector('.c') : stage, ...rest });
+  for (const [q, text, side] of more || []) annotate({ target: s.querySelector(q), text, side, container: stage });
+  if (grow && !still) setInterval(() => { target.textContent = target.textContent === 'Start' ? 'Running for 60 seconds' : 'Start'; }, 3000);
+}
+await settled();
+const r = check(); document.querySelector('#out').textContent = `check(): ${r.ok ? 'ok' : 'failed'}, ${r.notes.length} notes\n` + [...r.violations, ...r.warnings].map(v => `${v.rule} "${v.text}" ${v.value} ${v.detail || ''}`).join('\n');
+</script></html>
