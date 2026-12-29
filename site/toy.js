@@ -147,7 +147,7 @@ const soon = () => { queued ||= requestAnimationFrame(arrange); };
  * A toy that can be put down anywhere between header and footer.
  * spot({W, H, free, part}) gives its start as {x, y, size} in page coordinates, or null when there is no room for it.
  * Once moved it stays with the section it was put on.
- * hooks: held() on every grab, placed(shown, moved, page) after every layout.
+ * hooks: held() on every grab, placed(shown) after every layout.
  * width: about how wide the note is. at(): where the note is right now, [x, y] on the page. opened(): there is room for it again.
  * tight(yes): the toy lies in a narrow place, a plain line is the better wish there.
  * The returned near is a living list of everything around the toy that its note must not cover.
@@ -235,7 +235,7 @@ export function pageToy(name, box, spot, hooks = {}) {
       else if (at) { x = at.x; y = at.y; }
       const shown = !!(at || home);
       b.style.width = s + 'px'; b.style.visibility = shown ? '' : 'hidden'; put();
-      hooks.placed?.(shown, !!home, page);
+      hooks.placed?.(shown);
     },
   };
   all.push(me);
